@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akshay Krishna - Portfolio</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #1e293b;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.14), transparent 36%),
+                radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.14), transparent 34%),
+                radial-gradient(circle at 50% 92%, rgba(14, 165, 233, 0.12), transparent 38%),
+                radial-gradient(rgba(100, 116, 139, 0.18) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+            min-height: 100vh;
+            line-height: 1.65;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #4f46e5 100%);
+            color: #fff;
+            padding: 42px 36px;
+            border-radius: 18px;
+            margin-bottom: 24px;
+            box-shadow: 0 18px 40px rgba(30, 58, 138, 0.2);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.14);
+            color: #e0f2fe;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        header h1 {
+            font-size: clamp(1.9rem, 5vw, 2.6rem);
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: #c7d2fe;
+            font-size: 1.02rem;
+        }
+
+        section {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 28px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: #0f172a;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+
+        h2::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 56px;
+            height: 2px;
+            background: linear-gradient(90deg, #2563eb, #6366f1);
+        }
+
+        p {
+            color: #475569;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .detail-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 16px;
+        }
+
+        .detail-box span {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #4f46e5;
+            margin-bottom: 2px;
+        }
+
+        .detail-box strong {
+            color: #0f172a;
+            font-size: 0.96rem;
+        }
+
+        .project {
+            background: linear-gradient(135deg, #f8fafc, #eef2ff);
+            border: 1px solid #c7d2fe;
+            border-left: 4px solid #4f46e5;
+            border-radius: 12px;
+            padding: 18px 20px;
+        }
+
+        .project-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .project h3 {
+            color: #0f172a;
+            font-size: 1.15rem;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #047857;
+            background: #d1fae5;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 18px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .contact-btn:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.88rem;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 24px 14px;
+            }
+
+            header {
+                padding: 32px 24px;
+            }
+
+            section {
+                padding: 22px 20px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <span class="tag">Personal Portfolio</span>
+            <h1>Akshay Krishna</h1>
+            <p class="subtitle">B.Tech in AI &amp; Data Science &bull; RSET, Kakkanad</p>
+        </header>
+        <main>
+            <section>
+                <h2>About Me</h2>
+                <p>
+                    Hi, I'm Akshay Krishna from Thrissur, Kerala. I am currently pursuing a
+                    B.Tech in Artificial Intelligence and Data Science at RSET, Kakkanad.
+                    In my free time, I enjoy drawing and driving.
+                </p>
+            </section>
+            <section>
+                <h2>Details</h2>
+                <div class="grid">
+                    <div class="detail-box"><span>Education</span><strong>B.Tech in AI &amp; DS</strong></div>
+                    <div class="detail-box"><span>College</span><strong>RSET, Kakkanad</strong></div>
+                    <div class="detail-box"><span>Location</span><strong>Thrissur, Kerala</strong></div>
+                    <div class="detail-box"><span>Hobbies</span><strong>Drawing &amp; Driving</strong></div>
+                </div>
+            </section>
+            <section>
+                <h2>Projects</h2>
+                <div class="project">
+                    <div class="project-top">
+                        <h3>Spendly &mdash; Expense Tracker</h3>
+                        <span class="badge">Completed</span>
+                    </div>
+                    <p>A personal expense tracker built to record and manage everyday spending.</p>
+                </div>
+            </section>
+            <section>
+                <h2>Contact</h2>
+                <p>Based in Thrissur, Kerala. Feel free to reach out anytime:</p>
+                <a class="contact-btn" href="mailto:akshaykrishna632@gmail.com">akshaykrishna632@gmail.com</a>
+            </section>
+        </main>
+        <footer>&copy; 2026 Akshay Krishna</footer>
+    </div>
+</body>
+
+</html>
